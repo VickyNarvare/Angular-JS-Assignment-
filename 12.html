@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+    <meta charset="utf-8">
+    <title>Simple Form Validation</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <style>
+        .form-group { margin-bottom: 12px; }
+        input { padding: 6px; width: 250px; box-sizing: border-box; }
+
+        /* valid / invalid visual cues */
+        input.ng-valid { border: 2px solid #4CAF50; background: #e8f5e9; }
+
+
+        input.ng-invalid.ng-touched { border: 2px solid #f44336; background: #ffebee; }
+
+        
+        .error { color: #f44336; font-size: 12px; margin-top: 6px; }
+    </style>
+</head>
+<body ng-controller="myCtrl">
+    <form name="userForm" novalidate>
+        <div class="form-group">
+            <label>Username:</label><br>
+            <input type="text" name="userName" ng-model="user.name" ng-minlength="3" required placeholder="At least 3 chars">
+            <div class="error" ng-show="userForm.userName.$touched && userForm.userName.$invalid">
+                Username must be at least 3 characters.
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Phone:</label><br>
+            <input type="text" name="userPhone" ng-model="user.phone" ng-pattern="/^\d{10}$/" required placeholder="10 digits">
+            <div class="error" ng-show="userForm.userPhone.$touched && userForm.userPhone.$invalid">
+                Enter a valid 10-digit phone number.
+            </div>
+        </div>
+
+
+    </form>
+
+    <script>
+        angular.module('myApp', [])
+            .controller('myCtrl', function($scope) {
+                $scope.user = {};
+            });
+    </script>
+</body>
+</html>

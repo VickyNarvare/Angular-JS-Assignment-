@@ -1,0 +1,20 @@
+<!doctype html>
+<html ng-app="app">
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+</head>
+<body ng-controller="MainCtrl as vm">
+    <p>{{ vm.message }}</p>
+
+    <script>
+        angular.module('app', [])
+            .controller('MainCtrl', ['$timeout', function($timeout) {
+                var vm = this;
+                vm.message = 'Waiting...';
+                $timeout(function() {
+                    vm.message = 'Hello — appeared after 2 seconds.';
+                }, 3000);
+            }]);
+    </script>
+</body>
+</html>

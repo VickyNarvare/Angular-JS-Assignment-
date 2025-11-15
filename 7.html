@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+    <title>Simple AngularJS Example</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="MainController">
+
+    <h1>Simple AngularJS Example</h1>
+
+    <ul>
+        <li ng-repeat="item in items">
+            {{ item.name }} ---- {{ item.age }} years old
+        </li>
+    </ul>
+
+    <script>
+        angular.module('myApp', [])
+            .controller('MainController', function($scope) {
+                $scope.items = [
+                    { name: 'John', age: 25 },
+                    { name: 'Jane', age: 30 },
+                    { name: 'Mike', age: 20 },
+                    { name: 'Sara', age: 28 }
+                ];
+            });
+
+            
+    </script>
+
+</body>
+</html>

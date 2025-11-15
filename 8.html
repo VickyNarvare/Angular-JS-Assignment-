@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html ng-app="calculatorApp">
+<head>
+    <title>AngularJS Calculator</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body>
+    <div ng-controller="CalculatorCtrl">
+        <h2>Simple Calculator</h2>
+
+
+        <div >
+            <input type="number" ng-model="num1" placeholder="Enter first number">
+        </div>
+
+
+        <div >
+            <input type="number" ng-model="num2" placeholder="Enter second number">
+        </div>
+
+
+        <div >
+            <button ng-click="add()">+</button>
+            <button ng-click="subtract()">-</button>
+            <button ng-click="multiply()">×</button>
+            <button ng-click="divide()">÷</button>
+        </div>
+
+
+
+        <div >
+            <h3>Result: {{result}}</h3>
+        </div>
+    </div>
+
+    <script>
+        var app = angular.module('calculatorApp', []);
+        app.controller('CalculatorCtrl', function($scope) {
+            $scope.num1 = 0;
+            $scope.num2 = 0;
+            $scope.result = 0;
+
+            $scope.add = function() {
+                $scope.result = $scope.num1 + $scope.num2;
+            };
+
+            $scope.subtract = function() {
+                $scope.result = $scope.num1 - $scope.num2;
+            };
+
+            $scope.multiply = function() {
+                $scope.result = $scope.num1 * $scope.num2;
+            };
+
+            $scope.divide = function() {
+                if($scope.num2 != 0) {
+                    $scope.result = $scope.num1 / $scope.num2;
+                } else {
+                    $scope.result = "Cannot divide by zero";
+                }
+            };
+        });
+    </script>
+</body>
+</html></div>

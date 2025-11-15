@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html ng-app="validationApp">
+<head>
+    <title>Simple Form</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body>
+    <div ng-controller="validationCtrl">
+
+
+        <h2>Simple Form</h2>
+        <form name="userForm" ng-submit="submitForm()" novalidate>
+        
+
+
+            <label>Name:</label>
+
+            <input type="text" name="userName" ng-model="user.name" required placeholder="enter Name">
+
+            <span ng-show="userForm.userName.$touched && userForm.userName.$invalid" style="color:red">
+                Name is required.
+            </span>
+
+
+
+            <label>Email:</label>
+            <input type="email" name="userEmail" ng-model="user.email" required placeholder="enter Email">
+            <span ng-show="userForm.userEmail.$touched && userForm.userEmail.$invalid" style="color:red">
+                Valid email is required.
+            </span>
+
+
+
+            <label>Phone:</label>
+            <input type="number" name="userPhone" ng-model="user.phone" required placeholder="enter Phone Number">
+            <span ng-show="userForm.userPhone.$touched && userForm.userPhone.$invalid" style="color:red">
+                Phone number is required.
+            </span>
+
+
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <script>
+        angular.module('validationApp', [])
+        .controller('validationCtrl', function($scope) {
+            $scope.user = {};
+            $scope.submitForm = function() {
+                if ($scope.userForm.$valid) {
+                    alert('Success!');
+                }
+            };
+        });
+    </script>
+</body>
+</html>

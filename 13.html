@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+    <title>Simple Menu</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.min.js"></script>
+</head>
+<body>
+    <h1>Simple Menu</h1>
+    
+    <nav>
+        <a href="#!">Home</a>
+        <a href="#!about">About</a>
+        <a href="#!contact">Contact</a>
+    </nav>
+
+    <div ng-view class="content"></div>
+
+    <script>
+        var app = angular.module('myApp', ['ngRoute']);
+        
+        app.config(function($routeProvider) {
+            $routeProvider
+            .when('/', {
+                template: 'Welcome to the Home page!'
+            })
+            .when('/about', {
+                template: 'This is the About page.'
+            })
+            .when('/contact', {
+                template: 'Contact us at: example@email.com'
+            })
+            .otherwise({
+                redirectTo: '/'
+            });
+        });
+    </script>
+</body>
+</html>

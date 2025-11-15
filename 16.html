@@ -1,0 +1,49 @@
+
+<!-- Create a bootstrape application for creating,stylting forms 
+with bootstrape classes..  -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+  </head>
+  <body>
+    <div class="container py-4 px-3 mx-auto">
+      <h2>Create an Account</h2>
+      <form >
+        <div class="form-group">
+          <label for="nameInput">Full Name</label>
+          <input
+            type="text"
+            class="form-control"
+            id="nameInput"
+            placeholder="Enter your name"
+          />
+        </div>
+        <div class="form-group">
+          <label for="emailInput">Email address</label>
+          <input
+            type="email"
+            class="form-control"
+            id="emailInput"
+            placeholder="Enter your email"
+          />
+        </div>
+        <div class="form-group">
+          <label for="passwordInput">Password</label>
+          <input
+            type="password"
+            class="form-control"
+            id="passwordInput"
+            placeholder="Password"
+          />
+        </div>
+        <button type="submit" class="btn btn-primary mt-3">Register</button>
+      </form>
+    </div>
+  </body>
+</html>

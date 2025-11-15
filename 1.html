@@ -1,0 +1,19 @@
+<!-- Develop an Angular JS application using directives (ng-app,ng-model,ng-init,ng-bind).  -->
+<!DOCTYPE html>
+<html ng-app>
+<head>
+    <title>AngularJS Directives Example</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body>
+    <div ng-init="firstName='vicky'">
+        <h2>AngularJS Directives Demo</h2>
+        
+        <p>Enter your name: <input type="text" ng-model="firstName"></p>
+        
+        <p>Hello <span ng-bind="firstName"></span>!</p>
+        
+        <p>Hello {{firstName}}!</p>
+    </div>
+</body>
+</html>

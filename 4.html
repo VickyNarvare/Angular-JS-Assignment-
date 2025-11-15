@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html ng-app="shoppingApp">
+<head>
+    <title>Shopping List</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="ShoppingController">
+
+    <h1>Shopping List</h1>
+
+    <input ng-model="newItem" placeholder="Add item" />
+
+
+    <button ng-click="addItem()">Add</button>
+
+    <ul>
+        <li ng-repeat="item in items">{{ item }}</li>
+    </ul>
+
+    <script>
+        var app = angular.module('shoppingApp', []);
+       
+        app.controller('ShoppingController'
+        , function($scope) {
+                $scope.items = [];
+                $scope.addItem = function() {
+                    if ($scope.newItem) {
+                        $scope.items.push($scope.newItem);
+                        $scope.newItem = '';
+                    }
+                };
+            });
+    </script>
+</body>
+</html>
